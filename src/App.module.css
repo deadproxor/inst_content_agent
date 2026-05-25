@@ -1,0 +1,529 @@
+.root {
+  min-height: 100vh;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 1.5rem 4rem;
+}
+
+/* ── Header ── */
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 2rem 0 1.5rem;
+  border-bottom: 0.5px solid var(--ink-30);
+  margin-bottom: 2rem;
+}
+
+.logo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.logoKanji {
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: var(--accent);
+  line-height: 1;
+}
+
+.logoText {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+
+.resetBtn {
+  font-size: 12px;
+  color: var(--ink-60);
+  font-family: var(--font-mono);
+  padding: 4px 8px;
+  border: 0.5px solid var(--ink-30);
+  border-radius: 2px;
+  transition: all 0.15s;
+}
+
+.resetBtn:hover {
+  color: var(--ink);
+  border-color: var(--ink-60);
+}
+
+/* ── Progress ── */
+.progress {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.5rem;
+}
+
+.progressStep {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  opacity: 0.3;
+  transition: opacity 0.3s;
+}
+
+.progressStep:not(:last-child)::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: var(--ink-30);
+  margin: 0 8px;
+}
+
+.progressActive {
+  opacity: 1;
+}
+
+.progressDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.progressLabel {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-60);
+  white-space: nowrap;
+}
+
+/* ── Section ── */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeUp 0.25s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.stepHeader {
+  margin-bottom: -0.5rem;
+}
+
+.stepTitle {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--ink);
+  letter-spacing: -0.3px;
+}
+
+.stepSub {
+  font-size: 12px;
+  color: var(--ink-60);
+  margin-top: 2px;
+  font-family: var(--font-mono);
+}
+
+/* ── Fields ── */
+.fieldGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.fieldRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-family: var(--font-mono);
+  color: var(--ink-60);
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.optional {
+  text-transform: none;
+  letter-spacing: 0;
+  opacity: 0.6;
+}
+
+.input {
+  background: var(--paper-dark);
+  border: 0.5px solid var(--ink-30);
+  border-radius: 3px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  transition: border-color 0.15s;
+  width: 100%;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--ink-60);
+}
+
+.textarea {
+  background: var(--paper-dark);
+  border: 0.5px solid var(--ink-30);
+  border-radius: 3px;
+  padding: 10px 12px;
+  font-size: 13px;
+  color: var(--ink);
+  resize: vertical;
+  line-height: 1.6;
+  width: 100%;
+  transition: border-color 0.15s;
+}
+
+.textarea:focus {
+  outline: none;
+  border-color: var(--ink-60);
+}
+
+.textareaContext {
+  font-size: 13px;
+  background: #ede4d0;
+  border-color: var(--ink-60);
+}
+
+.textareaCaption {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  min-height: 380px;
+  resize: vertical;
+}
+
+/* ── Rubric grid ── */
+.rubricGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.rubricBtn {
+  padding: 12px 8px;
+  border: 0.5px solid var(--ink-30);
+  border-radius: 3px;
+  background: var(--paper-dark);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.rubricBtn:hover {
+  border-color: var(--ink-60);
+}
+
+.rubricBtnActive {
+  border-color: var(--accent) !important;
+  background: #f0e6d3;
+}
+
+.rubricName {
+  font-family: var(--font-display);
+  font-size: 16px;
+  color: var(--ink);
+}
+
+.rubricDesc {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--ink-60);
+  line-height: 1.3;
+}
+
+/* ── Drop zone ── */
+.dropZone {
+  border: 0.5px dashed var(--ink-30);
+  border-radius: 3px;
+  background: var(--paper-dark);
+  min-height: 100px;
+  cursor: pointer;
+  transition: border-color 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropZone:hover {
+  border-color: var(--ink-60);
+}
+
+.dropText {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--ink-60);
+  padding: 2rem;
+}
+
+.dropIcon {
+  font-size: 20px;
+  color: var(--ink-30);
+}
+
+.photoGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  width: 100%;
+}
+
+.photoItem {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+.photoThumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 2px;
+  border: 0.5px solid var(--ink-10);
+}
+
+.photoRemove {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 18px;
+  height: 18px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 50%;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: background 0.15s;
+}
+
+.photoRemove:hover {
+  background: var(--accent);
+}
+
+.photoAdd {
+  width: 72px;
+  height: 72px;
+  border: 0.5px dashed var(--ink-30);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: var(--ink-30);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.photoAdd:hover {
+  border-color: var(--ink-60);
+  color: var(--ink-60);
+}
+
+/* ── Chips ── */
+.chipsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.chip {
+  padding: 6px 12px;
+  border: 0.5px solid var(--ink-30);
+  border-radius: 20px;
+  background: var(--paper-dark);
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--ink-60);
+  transition: all 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--ink-60);
+  color: var(--ink);
+}
+
+.chipActive {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Context variants ── */
+.contextList {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.contextVariant {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 0.5px solid var(--ink-30);
+  border-radius: 3px;
+  background: var(--paper-dark);
+  text-align: left;
+  transition: all 0.15s;
+}
+
+.contextVariant:hover {
+  border-color: var(--ink-60);
+}
+
+.contextVariantActive {
+  border-color: var(--accent);
+  background: #f0e6d3;
+}
+
+.contextNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-30);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.contextVariantActive .contextNum {
+  color: var(--accent);
+}
+
+.contextText {
+  font-size: 13px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+
+/* ── Caption output ── */
+.captionWrap {
+  position: relative;
+}
+
+/* ── Buttons ── */
+.btnRow {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.primaryBtn {
+  padding: 11px 20px;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 3px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+
+.primaryBtn:hover:not(:disabled) {
+  background: var(--accent);
+}
+
+.primaryBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.primaryBtnSuccess {
+  background: var(--success) !important;
+}
+
+.secondaryBtn {
+  padding: 11px 16px;
+  border: 0.5px solid var(--ink-30);
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: var(--font-mono);
+  color: var(--ink-60);
+  transition: all 0.15s;
+}
+
+.secondaryBtn:hover:not(:disabled) {
+  border-color: var(--ink-60);
+  color: var(--ink);
+}
+
+.secondaryBtn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Status ── */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border-radius: 3px;
+  font-size: 12px;
+  font-family: var(--font-mono);
+  color: var(--ink-60);
+  background: var(--paper-dark);
+  border: 0.5px solid var(--ink-10);
+}
+
+.status_error {
+  color: #8b1a1a;
+  background: #fdf0f0;
+  border-color: #e0b0b0;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  flex-shrink: 0;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.statusIcon {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #8b1a1a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.3; }
+}
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+  .rubricGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .fieldRow {
+    grid-template-columns: 1fr;
+  }
+  .progress {
+    display: none;
+  }
+}
